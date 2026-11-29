@@ -27,7 +27,11 @@ body=$(awk -v want="## $version " '
 ' "$CHANGELOG")
 
 # Strip leading and trailing blank lines.
-body=$(printf '%s\n' "$body" | sed -e '/./,$!d' | tac | sed -e '/./,$!d' | tac)
+body=$(printf '%s\n' "$body" | awk '
+	/./ { started = 1; last = NR }
+	started { lines[NR] = $0; if (!first) first = NR }
+	END { for (i = first; i <= last; i++) print lines[i] }
+')
 
 [ -n "$body" ] || die "CHANGELOG.md has no non-empty '## $version — DATE' section"
 

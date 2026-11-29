@@ -12,6 +12,14 @@ version's [GitHub Release](https://github.com/ColorMath/ci/releases).
 
 ## Unreleased
 
+### Fixed
+
+- **`release/cut.sh` runs on macOS.** Stamping the Makefile used GNU's
+  `sed -i`, which BSD sed rejects, and building the release notes called `tac`,
+  which macOS doesn't ship. Both now use commands that behave the same on Linux
+  and macOS. The notes come out byte-identical to before for every released
+  version.
+
 ## v5.1.0 — 2026-11-29
 
 ### Added
