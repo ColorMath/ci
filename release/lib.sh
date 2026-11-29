@@ -120,6 +120,9 @@ write_gates_ref() {
 	' "$GATES_WF" >"$GATES_WF.tmp" && mv "$GATES_WF.tmp" "$GATES_WF"
 }
 
+# Temp file and mv rather than `sed -i`: GNU and BSD sed disagree on -i's
+# arguments, and releases are cut from both Linux and macOS.
 write_makefile_ref() {
-	sed -i "s|^COLORMATH_REF[[:space:]]*=.*$|COLORMATH_REF = $1|" "$MAKEFILE"
+	sed "s|^COLORMATH_REF[[:space:]]*=.*$|COLORMATH_REF = $1|" "$MAKEFILE" >"$MAKEFILE.tmp" &&
+		mv "$MAKEFILE.tmp" "$MAKEFILE"
 }
