@@ -12,6 +12,8 @@ version's [GitHub Release](https://github.com/ColorMath/ci/releases).
 
 ## Unreleased
 
+## v5.1.0 — 2026-11-29
+
 ### Added
 
 - **`review` takes an `allowed-bots` input, so bot-opened PRs can be reviewed.**
