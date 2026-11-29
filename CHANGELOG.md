@@ -12,6 +12,8 @@ version's [GitHub Release](https://github.com/ColorMath/ci/releases).
 
 ## Unreleased
 
+## v5.1.1 — 2026-11-29
+
 ### Fixed
 
 - **`release/cut.sh` runs on macOS.** Stamping the Makefile used GNU's
