@@ -89,6 +89,14 @@ on:
           **/*.lock
           **/package-lock.json
           LICENSE
+      allowed-bots:
+        description: >-
+          Comma-separated bot usernames whose PRs and comments may trigger the
+          review (passed to claude-code-action's allowed_bots). Empty keeps the
+          action's refusal of every non-human actor. Set `claude` to review PRs
+          opened by claude[bot].
+        type: string
+        default: ""
       enable-review:
         type: boolean
         default: true
@@ -194,6 +202,8 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.anthropic_api_key }}
+          # Empty is the action's own default: no bot may trigger a run.
+          allowed_bots: ${{ inputs.allowed-bots }}
           # track_progress forces "tag mode": the action creates a tracking
           # comment on the PR and wires up the inline-comment + comment-update
           # tools, so Claude can ALWAYS post its summary (and inline findings)
