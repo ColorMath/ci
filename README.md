@@ -251,6 +251,7 @@ Inputs: `review-focus` (extra project-specific emphasis for the reviewer), an
 | `model` | `"claude-sonnet-4-6"` | Fallback when `review-model` is unset |
 | `review-model` | `""` → `model` | Model for the review agent |
 | `review-effort` | `"low"` | `--effort` for the review agent |
+| `allowed-bots` | `""` | Bot usernames (comma-separated) whose PRs may be reviewed, e.g. `claude` |
 | `skip-paths` | `**/*.md`, `**/*.lock`, `**/package-lock.json`, `LICENSE` | PRs whose files *all* match are not reviewed |
 
 The reviewer stays on Sonnet, where adversarial depth actually buys findings,

@@ -12,6 +12,15 @@ version's [GitHub Release](https://github.com/ColorMath/ci/releases).
 
 ## Unreleased
 
+### Added
+
+- **`review` takes an `allowed-bots` input, so bot-opened PRs can be reviewed.**
+  `claude-code-action` refuses any run started by a non-human actor ("Workflow
+  initiated by non-human actor"), so PRs opened by claude[bot] were never
+  reviewed. Set `allowed-bots: claude` to let them through; the value is passed
+  straight to the action's `allowed_bots`. The default is empty, which keeps
+  today's behavior for every consumer.
+
 ## v5.0.0 — 2026-09-24
 
 ### Removed
